@@ -1,72 +1,9 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>يا بلاش! نسخة تجريبية</title>
-<link rel="icon" href="icon.png">
-<style>
-  :root { --bg:#F5F6F2; --card:#fff; --line:#E4E8E3; --text:#15201B; --muted:#4A5650; --green:#0B7A52; --soft:#E3F2EA; color-scheme: light dark }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0F1011; --card:#1A1C1E; --line:#26292C; --text:#ECEEF0; --muted:#A6ADB4; --green:#34D399; --soft:#17302a } }
-  * { box-sizing: border-box }
-  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 "IBM Plex Sans Arabic", system-ui, "Noto Sans Arabic", sans-serif }
-  main { max-width:560px; margin:auto; padding:20px 20px 48px }
-  .lang { display:block; margin-inline-start:auto; background:none; border:0; color:var(--green); font:inherit; padding:10px; cursor:pointer }
-  header { display:flex; align-items:center; gap:16px; margin:12px 0 20px }
-  header img { width:76px; height:76px; border-radius:18px }
-  h1 { font-size:32px; line-height:1.2; margin:0 }
-  h2 { font-size:19px; margin:0 0 4px }
-  p { margin:0 0 12px } header p, .note { color:var(--muted); margin:0 }
-  section { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; margin-top:16px }
-  .go { display:block; text-align:center; background:#0B7A52; color:#fff; text-decoration:none; font-weight:600; border-radius:999px; padding:13px 20px; margin:14px 0 }
-  .go.quiet { background:var(--soft); color:var(--text) }
-  .go:focus-visible, .lang:focus-visible { outline:3px solid var(--green); outline-offset:3px }
-  ol { margin:0; padding-inline-start:22px } li { margin:4px 0 }
-  .note { font-size:15px; margin-top:20px }
-  html[lang=ar] [data-l=en], html[lang=en] [data-l=ar] { display:none }
-</style>
-</head>
-<body>
-<main>
-  <button class="lang" id="lang" type="button">English</button>
-  <header>
-    <img src="icon.png" alt="">
-    <div>
-      <h1><span data-l="ar">يا بلاش!</span><span data-l="en">Ya Balash</span></h1>
-      <p><span data-l="ar">أول ما توصل المكان، موبايلك يقولك على أحسن خصم لكروتك.</span><span data-l="en">Walk into a place and your phone tells you the best deal for your cards.</span></p>
-    </div>
-  </header>
-
-  <section>
-    <h2><span data-l="ar">أندرويد</span><span data-l="en">Android</span></h2>
-    <a class="go" href="https://github.com/shadow1477298/ya-balash-site/releases/latest/download/ya-balash.apk"><span data-l="ar">نزّل التطبيق (34 ميجا)</span><span data-l="en">Download the app (34 MB)</span></a>
-    <ol data-l="ar"><li>افتح الملف بعد ما ينزل.</li><li>لو الموبايل سألك، اسمح للمتصفح يثبّت تطبيقات.</li><li>اختار كروتك، وخلّي إذن الموقع «طول الوقت» عشان التنبيهات تشتغل.</li></ol>
-    <ol data-l="en"><li>Open the file once it downloads.</li><li>If your phone asks, allow the browser to install apps.</li><li>Pick your cards, and set location to “Always” so alerts work.</li></ol>
-  </section>
-
-  <section>
-    <h2><span data-l="ar">آيفون أو كمبيوتر</span><span data-l="en">iPhone or computer</span></h2>
-    <p><span data-l="ar">جرّبه من المتصفح. كل حاجة شغالة ما عدا تنبيهات الوصول.</span><span data-l="en">Try it in the browser. Everything works except the arrival alerts.</span></p>
-    <a class="go quiet" href="app/"><span data-l="ar">افتح في المتصفح</span><span data-l="en">Open in the browser</span></a>
-  </section>
-
-  <p class="note"><span data-l="ar">نسخة تجريبية. اختياراتك وموقعك بيفضلوا على موبايلك. اتأكد من العرض قبل ما تدفع. مش تابعين لأي بنك أو تطبيق.</span><span data-l="en">This is a test version. Your choices and location stay on your phone. Check a deal before you pay. Not affiliated with any bank or app.</span></p>
-  <p class="note" id="date"></p>
-  <p class="note"><a href="privacy.html" style="color:inherit"><span data-l="ar">سياسة الخصوصية</span><span data-l="en">Privacy policy</span></a></p>
-</main>
-<script>
-  const root = document.documentElement, b = document.getElementById('lang');
-  let when;
-  const show = (l) => {
-    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
-    b.textContent = l === 'ar' ? 'English' : 'عربي';
-    document.title = l === 'ar' ? 'يا بلاش! نسخة تجريبية' : 'Ya Balash, test version';
-    if (when) document.getElementById('date').textContent = (l === 'ar' ? 'آخر تحديث للعروض: ' : 'Deals last updated: ') + when.toLocaleDateString(l === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long' });
-  };
-  b.onclick = () => show(root.lang === 'ar' ? 'en' : 'ar');
-  show(navigator.language.startsWith('ar') || !navigator.language.startsWith('en') ? 'ar' : 'en');
-  fetch('updated.txt').then((r) => r.ok && r.text()).then((t) => { if (t) { when = new Date(t); show(root.lang); } }).catch(() => {});
-</script>
-</body>
+<title>كارتاوي</title>
+<link rel="canonical" href="https://yabalash.pages.dev/">
+<meta http-equiv="refresh" content="0; url=https://yabalash.pages.dev/">
+<p><a href="https://yabalash.pages.dev/">كارتاوي · Kartawy</a></p>
 </html>
